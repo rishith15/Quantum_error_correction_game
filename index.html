@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quantum Error Correction Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="game-panel">
+      <header>
+        <h1>🧠 Quantum Error Correction Game</h1>
+        <p class="subtitle">Click cells to correct quantum errors!</p>
+      </header>
+
+      <div class="controls">
+        <button class="level-btn" data-size="5" data-errors="5">Easy</button>
+        <button class="level-btn" data-size="7" data-errors="10">Medium</button>
+        <button class="level-btn" data-size="9" data-errors="15">Hard</button>
+        <button id="infoBtn">ℹ️ Info</button>
+        <button id="solveBtn">🔎 Solve</button>
+      </div>
+
+      <div id="grid" aria-label="game-grid"></div>
+
+      <div class="stats">
+        <p id="moves">Moves: 0</p>
+        <p id="timer">Time: 0s</p>
+        <p id="score">Score: 0</p>
+      </div>
+
+      <div class="actions">
+        <button id="reset">Reset Game</button>
+      </div>
+    </div>
+
+    <!-- Hidden info panel -->
+    <aside class="info-panel hidden" id="infoPanel" role="region" aria-hidden="true">
+      <h2>⚛️ Learn Quantum Concepts</h2>
+      <p><b>Red cells</b> represent <i>errors (syndromes)</i> — where qubits have flipped unexpectedly.</p>
+      <p><b>Clicking a cell</b> flips it and its neighbors — simulating how fixing one qubit can affect others.</p>
+      <p>Your goal: make all cells teal ✅ — representing a stable, corrected quantum state.</p>
+      <p>Each move and second affects your final <b>score</b>!</p>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

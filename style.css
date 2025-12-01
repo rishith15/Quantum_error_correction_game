@@ -1,0 +1,101 @@
+:root{
+  --bg: #0b0c10;
+  --panel: #1f2833;
+  --accent: #00bcd4;
+  --teal: #00e6c3;
+  --error: #ff3366;
+  --info: #ff9f43;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;background:var(--bg);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto; color:#fff}
+
+.container{
+  display:flex;
+  gap:24px;
+  align-items:flex-start;
+  justify-content:center;
+  padding:28px;
+  width:100%;
+}
+
+/* game panel */
+.game-panel{max-width:800px; width:100%; text-align:center}
+header h1{margin:0;font-size:2rem}
+.subtitle{margin-top:6px;color:#cde7e3;opacity:0.9}
+
+/* controls */
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+button{background:var(--accent);border:none;padding:12px 18px;border-radius:10px;cursor:pointer;color:#001; font-weight:600}
+button:hover{filter:brightness(0.95)}
+#infoBtn{background:var(--info); color:#021}
+#solveBtn{background:#6fdbff}
+
+/* grid styling: responsive square container */
+#grid{
+  display:grid;
+  gap:4px;
+  margin:10px auto;
+  border:3px solid var(--accent);
+  width:100%;
+  max-width:640px;       /* change this to expand further */
+  aspect-ratio:1/1;      /* keep square */
+  background:rgba(0,0,0,0.03);
+  padding:6px;
+}
+
+/* cell sizing — uses grid's 1fr columns so cells fill the grid */
+.cell{
+  width:100%;
+  height:100%;
+  aspect-ratio:1/1;
+  background:var(--teal);
+  border-radius:3px;
+  transition:transform .12s ease, background-color .15s ease, box-shadow .2s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* error animation using keyframes (smooth pulse) */
+@keyframes quantumPulse {
+  0%,100%{ box-shadow:0 0 4px 2px rgba(255,51,102,0.25) }
+  50%{ box-shadow:0 0 18px 6px rgba(255,51,102,0.6) }
+}
+.cell.error{
+  background:var(--error);
+  animation:quantumPulse 1s infinite ease-in-out;
+}
+
+/* hint overlay for solver preview */
+.cell.hint{
+  outline:4px solid rgba(255,255,255,0.15);
+  box-shadow:0 0 18px 6px rgba(255,255,255,0.06) inset;
+  transform:scale(1.02);
+}
+
+/* hover */
+.cell:hover{transform:scale(1.03);filter:brightness(1.05)}
+
+/* stats & actions */
+.stats{margin-top:12px;color:#d9f5f3}
+.actions{margin-top:8px}
+
+/* info panel */
+.info-panel{
+  width:320px;
+  background:var(--panel);
+  border-radius:12px;
+  padding:22px;
+  box-shadow:0 0 24px rgba(0,188,212,0.12);
+  opacity:0; transform:translateY(-10px); transition:all .28s ease;
+}
+.info-panel.show{opacity:1; transform:translateY(0)}
+.hidden{display:none}
+
+/* responsive tweaks */
+@media (max-width:980px){
+  .container{flex-direction:column;align-items:center}
+  .info-panel{width:90%;max-width:520px}
+  #grid{max-width:520px}
+}
